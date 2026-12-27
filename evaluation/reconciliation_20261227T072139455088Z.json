@@ -1,0 +1,2010 @@
+{
+  "mode": "offline_fixed_parameters",
+  "dataset": "practice/Online Retail.xlsx",
+  "dataset_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "reference": "历史已核对基准、独立 Pandas 复算、已查明的无记录日期及参数契约",
+  "evaluated_at_utc": "2026-12-27T07:21:39.455088+00:00",
+  "passed": 40,
+  "total": 40,
+  "cases": [
+    {
+      "id": "forward",
+      "question": "2011 年 12 月 1–8 日比 11 月同期的净额变化是多少？",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "top_code": "AMAZONFEE"
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reverse",
+      "question": "2011 年 11 月 1–8 日比 12 月同期的净额变化是多少？",
+      "tool_args": {
+        "first_start": "2011-12-01",
+        "first_end": "2011-12-08",
+        "second_start": "2011-11-01",
+        "second_end": "2011-11-08"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -49761.35,
+          "cancellation_impact": 14664.93,
+          "net": -35096.42
+        },
+        "top_code": "AMAZONFEE"
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ],
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -49761.35,
+          "cancellation_impact": 14664.93,
+          "net": -35096.42
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "amazon_details",
+      "question": "比较同样的两期，并查看 AMAZONFEE 明细。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "AMAZONFEE"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "detail_counts": [
+          2,
+          2
+        ],
+        "detail_source_rows": [
+          [
+            446436,
+            446535
+          ],
+          [
+            524603,
+            524604
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          2,
+          2
+        ],
+        "detail_source_rows": [
+          [
+            446436,
+            446535
+          ],
+          [
+            524603,
+            524604
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "dot_details",
+      "question": "比较同样的两期，并查看 DOT 明细。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "detail_counts": [
+          10,
+          14
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          10,
+          14
+        ],
+        "detail_source_rows": [
+          [
+            435445,
+            435895,
+            437184,
+            437804,
+            441375,
+            445750,
+            447522,
+            449819,
+            450711,
+            451120
+          ],
+          [
+            518714,
+            519510,
+            522088,
+            524894,
+            525136,
+            528084,
+            528790,
+            529480,
+            532113,
+            533493
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "unknown_code",
+      "question": "比较同样的两期，并查看不存在的编码。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "RETAILLENS-NOT-FOUND"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "detail_counts": [
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 49761.35,
+          "cancellation_impact": -14664.93,
+          "net": 35096.42
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          0,
+          0
+        ],
+        "detail_source_rows": [
+          [],
+          []
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "same_period",
+      "question": "用 2011 年 11 月 1–8 日和同一时期比较。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-11-01",
+        "second_end": "2011-11-08"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 0,
+          "cancellation_impact": 0,
+          "net": 0
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 0.0,
+          "cancellation_impact": 0.0,
+          "net": 0.0
+        },
+        "top_code": "10080",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "same_day",
+      "question": "把 2011 年 11 月 8 日与同一天比较。",
+      "tool_args": {
+        "first_start": "2011-11-08",
+        "first_end": "2011-11-08",
+        "second_start": "2011-11-08",
+        "second_end": "2011-11-08"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 0,
+          "cancellation_impact": 0,
+          "net": 0
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-08",
+            "2011-11-08"
+          ],
+          [
+            "2011-11-08",
+            "2011-11-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 0.0,
+          "cancellation_impact": 0.0,
+          "net": 0.0
+        },
+        "top_code": "10135",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "partial_day",
+      "question": "把 12 月 9 日也算进去。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-09"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期区间必须有序且位于数据的完整日期范围。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reversed_date",
+      "question": "对比期写成 2011 年 12 月 8 日到 12 月 1 日。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-08",
+        "second_end": "2011-12-01"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期区间必须有序且位于数据的完整日期范围。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "unknown_parameter",
+      "question": "工具传入没有登记的国家筛选参数。",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "country": "France"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "工具参数包含未知字段或格式无效。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_1_total",
+      "question": "比较 2010-12-01 至 2010-12-07 和 2010-12-08 至 2010-12-14",
+      "tool_args": {
+        "first_start": "2010-12-01",
+        "first_end": "2010-12-07",
+        "second_start": "2010-12-08",
+        "second_end": "2010-12-14"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2010-12-01",
+            "2010-12-07"
+          ],
+          [
+            "2010-12-08",
+            "2010-12-14"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_1_DOT",
+      "question": "比较 2010-12-01 至 2010-12-07 和 2010-12-08 至 2010-12-14，追查 DOT",
+      "tool_args": {
+        "first_start": "2010-12-01",
+        "first_end": "2010-12-07",
+        "second_start": "2010-12-08",
+        "second_end": "2010-12-14",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        },
+        "detail_counts": [
+          15,
+          14
+        ],
+        "detail_source_rows": [
+          [
+            1816,
+            3043,
+            5452,
+            5547,
+            5687,
+            6167,
+            10814,
+            11383,
+            13926,
+            15652
+          ],
+          [
+            18543,
+            21329,
+            21951,
+            22064,
+            22190,
+            22211,
+            23119,
+            24909,
+            27270,
+            27922
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2010-12-01",
+            "2010-12-07"
+          ],
+          [
+            "2010-12-08",
+            "2010-12-14"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          15,
+          14
+        ],
+        "detail_source_rows": [
+          [
+            1816,
+            3043,
+            5452,
+            5547,
+            5687,
+            6167,
+            10814,
+            11383,
+            13926,
+            15652
+          ],
+          [
+            18543,
+            21329,
+            21951,
+            22064,
+            22190,
+            22211,
+            23119,
+            24909,
+            27270,
+            27922
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_1_22413",
+      "question": "比较 2010-12-01 至 2010-12-07 和 2010-12-08 至 2010-12-14，追查 22413",
+      "tool_args": {
+        "first_start": "2010-12-01",
+        "first_end": "2010-12-07",
+        "second_start": "2010-12-08",
+        "second_end": "2010-12-14",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        },
+        "detail_counts": [
+          12,
+          12
+        ],
+        "detail_source_rows": [
+          [
+            346,
+            2720,
+            4714,
+            4876,
+            5859,
+            10516,
+            10865,
+            11727,
+            11749,
+            13566
+          ],
+          [
+            18291,
+            19586,
+            20358,
+            20986,
+            22222,
+            22843,
+            23890,
+            25614,
+            27020,
+            28343
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2010-12-01",
+            "2010-12-07"
+          ],
+          [
+            "2010-12-08",
+            "2010-12-14"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -81126.9,
+          "cancellation_impact": 49950.85,
+          "net": -31176.05
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          12,
+          12
+        ],
+        "detail_source_rows": [
+          [
+            346,
+            2720,
+            4714,
+            4876,
+            5859,
+            10516,
+            10865,
+            11727,
+            11749,
+            13566
+          ],
+          [
+            18291,
+            19586,
+            20358,
+            20986,
+            22222,
+            22843,
+            23890,
+            25614,
+            27020,
+            28343
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_2_total",
+      "question": "比较 2010-12-28 至 2010-12-31 和 2011-01-04 至 2011-01-07",
+      "tool_args": {
+        "first_start": "2010-12-28",
+        "first_end": "2010-12-31",
+        "second_start": "2011-01-04",
+        "second_end": "2011-01-07"
+      },
+      "expected": {
+        "status": "no_data",
+        "change_gbp": null
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2010-12-28",
+            "2010-12-31"
+          ],
+          [
+            "2011-01-04",
+            "2011-01-07"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_2_DOT",
+      "question": "比较 2010-12-28 至 2010-12-31 和 2011-01-04 至 2011-01-07，追查 DOT",
+      "tool_args": {
+        "first_start": "2010-12-28",
+        "first_end": "2010-12-31",
+        "second_start": "2011-01-04",
+        "second_end": "2011-01-07",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "no_data",
+        "change_gbp": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2010-12-28",
+            "2010-12-31"
+          ],
+          [
+            "2011-01-04",
+            "2011-01-07"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_2_22413",
+      "question": "比较 2010-12-28 至 2010-12-31 和 2011-01-04 至 2011-01-07，追查 22413",
+      "tool_args": {
+        "first_start": "2010-12-28",
+        "first_end": "2010-12-31",
+        "second_start": "2011-01-04",
+        "second_end": "2011-01-07",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "no_data",
+        "change_gbp": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2010-12-28",
+            "2010-12-31"
+          ],
+          [
+            "2011-01-04",
+            "2011-01-07"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_3_total",
+      "question": "比较 2011-03-01 至 2011-03-15 和 2011-04-01 至 2011-04-15",
+      "tool_args": {
+        "first_start": "2011-03-01",
+        "first_end": "2011-03-15",
+        "second_start": "2011-04-01",
+        "second_end": "2011-04-15"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-03-01",
+            "2011-03-15"
+          ],
+          [
+            "2011-04-01",
+            "2011-04-15"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        },
+        "top_code": "22084",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_3_DOT",
+      "question": "比较 2011-03-01 至 2011-03-15 和 2011-04-01 至 2011-04-15，追查 DOT",
+      "tool_args": {
+        "first_start": "2011-03-01",
+        "first_end": "2011-03-15",
+        "second_start": "2011-04-01",
+        "second_end": "2011-04-15",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        },
+        "detail_counts": [
+          26,
+          21
+        ],
+        "detail_source_rows": [
+          [
+            106178,
+            106213,
+            106262,
+            106472,
+            107877,
+            108909,
+            109957,
+            111220,
+            111248,
+            111302
+          ],
+          [
+            143059,
+            145466,
+            145720,
+            146969,
+            148052,
+            149645,
+            150867,
+            151002,
+            157359,
+            157388
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-03-01",
+            "2011-03-15"
+          ],
+          [
+            "2011-04-01",
+            "2011-04-15"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        },
+        "top_code": "22084",
+        "detail_counts": [
+          26,
+          21
+        ],
+        "detail_source_rows": [
+          [
+            106178,
+            106213,
+            106262,
+            106472,
+            107877,
+            108909,
+            109957,
+            111220,
+            111248,
+            111302
+          ],
+          [
+            143059,
+            145466,
+            145720,
+            146969,
+            148052,
+            149645,
+            150867,
+            151002,
+            157359,
+            157388
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_3_22413",
+      "question": "比较 2011-03-01 至 2011-03-15 和 2011-04-01 至 2011-04-15，追查 22413",
+      "tool_args": {
+        "first_start": "2011-03-01",
+        "first_end": "2011-03-15",
+        "second_start": "2011-04-01",
+        "second_end": "2011-04-15",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        },
+        "detail_counts": [
+          11,
+          20
+        ],
+        "detail_source_rows": [
+          [
+            106131,
+            109796,
+            110594,
+            111605,
+            111786,
+            112591,
+            114068,
+            115331,
+            117566,
+            118081
+          ],
+          [
+            142417,
+            142887,
+            143271,
+            143281,
+            143453,
+            143533,
+            144355,
+            144708,
+            146095,
+            147122
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-03-01",
+            "2011-03-15"
+          ],
+          [
+            "2011-04-01",
+            "2011-04-15"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 8245.23,
+          "cancellation_impact": -5009.12,
+          "net": 3236.11
+        },
+        "top_code": "22084",
+        "detail_counts": [
+          11,
+          20
+        ],
+        "detail_source_rows": [
+          [
+            106131,
+            109796,
+            110594,
+            111605,
+            111786,
+            112591,
+            114068,
+            115331,
+            117566,
+            118081
+          ],
+          [
+            142417,
+            142887,
+            143271,
+            143281,
+            143453,
+            143533,
+            144355,
+            144708,
+            146095,
+            147122
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_4_total",
+      "question": "比较 2011-06-01 至 2011-06-15 和 2011-06-10 至 2011-06-24",
+      "tool_args": {
+        "first_start": "2011-06-01",
+        "first_end": "2011-06-15",
+        "second_start": "2011-06-10",
+        "second_end": "2011-06-24"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-06-01",
+            "2011-06-15"
+          ],
+          [
+            "2011-06-10",
+            "2011-06-24"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_4_DOT",
+      "question": "比较 2011-06-01 至 2011-06-15 和 2011-06-10 至 2011-06-24，追查 DOT",
+      "tool_args": {
+        "first_start": "2011-06-01",
+        "first_end": "2011-06-15",
+        "second_start": "2011-06-10",
+        "second_end": "2011-06-24",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        },
+        "detail_counts": [
+          52,
+          38
+        ],
+        "detail_source_rows": [
+          [
+            209929,
+            210139,
+            210300,
+            210358,
+            210728,
+            210749,
+            210783,
+            210802,
+            210845,
+            210868
+          ],
+          [
+            222441,
+            222472,
+            222506,
+            222510,
+            222890,
+            224277,
+            224324,
+            224355,
+            225235,
+            226838
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-06-01",
+            "2011-06-15"
+          ],
+          [
+            "2011-06-10",
+            "2011-06-24"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          52,
+          38
+        ],
+        "detail_source_rows": [
+          [
+            209929,
+            210139,
+            210300,
+            210358,
+            210728,
+            210749,
+            210783,
+            210802,
+            210845,
+            210868
+          ],
+          [
+            222441,
+            222472,
+            222506,
+            222510,
+            222890,
+            224277,
+            224324,
+            224355,
+            225235,
+            226838
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_4_22413",
+      "question": "比较 2011-06-01 至 2011-06-15 和 2011-06-10 至 2011-06-24，追查 22413",
+      "tool_args": {
+        "first_start": "2011-06-01",
+        "first_end": "2011-06-15",
+        "second_start": "2011-06-10",
+        "second_end": "2011-06-24",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        },
+        "detail_counts": [
+          15,
+          11
+        ],
+        "detail_source_rows": [
+          [
+            209661,
+            211001,
+            214342,
+            216443,
+            217159,
+            218570,
+            218587,
+            218871,
+            220264,
+            220327
+          ],
+          [
+            222309,
+            223194,
+            225813,
+            227728,
+            229548,
+            229847,
+            230336,
+            231134,
+            232288,
+            232350
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-06-01",
+            "2011-06-15"
+          ],
+          [
+            "2011-06-10",
+            "2011-06-24"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -34381.69,
+          "cancellation_impact": -15271.22,
+          "net": -49652.91
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          15,
+          11
+        ],
+        "detail_source_rows": [
+          [
+            209661,
+            211001,
+            214342,
+            216443,
+            217159,
+            218570,
+            218587,
+            218871,
+            220264,
+            220327
+          ],
+          [
+            222309,
+            223194,
+            225813,
+            227728,
+            229548,
+            229847,
+            230336,
+            231134,
+            232288,
+            232350
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_5_total",
+      "question": "比较 2011-09-01 至 2011-09-08 和 2011-09-09 至 2011-09-16",
+      "tool_args": {
+        "first_start": "2011-09-01",
+        "first_end": "2011-09-08",
+        "second_start": "2011-09-09",
+        "second_end": "2011-09-16"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-09-01",
+            "2011-09-08"
+          ],
+          [
+            "2011-09-09",
+            "2011-09-16"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_5_DOT",
+      "question": "比较 2011-09-01 至 2011-09-08 和 2011-09-09 至 2011-09-16，追查 DOT",
+      "tool_args": {
+        "first_start": "2011-09-01",
+        "first_end": "2011-09-08",
+        "second_start": "2011-09-09",
+        "second_end": "2011-09-16",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        },
+        "detail_counts": [
+          14,
+          12
+        ],
+        "detail_source_rows": [
+          [
+            322167,
+            322529,
+            322740,
+            322871,
+            323295,
+            324004,
+            324343,
+            327166,
+            329158,
+            329364
+          ],
+          [
+            333757,
+            333979,
+            337519,
+            338831,
+            339053,
+            339824,
+            339928,
+            341441,
+            341900,
+            343323
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-09-01",
+            "2011-09-08"
+          ],
+          [
+            "2011-09-09",
+            "2011-09-16"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          14,
+          12
+        ],
+        "detail_source_rows": [
+          [
+            322167,
+            322529,
+            322740,
+            322871,
+            323295,
+            324004,
+            324343,
+            327166,
+            329158,
+            329364
+          ],
+          [
+            333757,
+            333979,
+            337519,
+            338831,
+            339053,
+            339824,
+            339928,
+            341441,
+            341900,
+            343323
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_5_22413",
+      "question": "比较 2011-09-01 至 2011-09-08 和 2011-09-09 至 2011-09-16，追查 22413",
+      "tool_args": {
+        "first_start": "2011-09-01",
+        "first_end": "2011-09-08",
+        "second_start": "2011-09-09",
+        "second_end": "2011-09-16",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        },
+        "detail_counts": [
+          12,
+          9
+        ],
+        "detail_source_rows": [
+          [
+            321862,
+            322234,
+            322389,
+            325076,
+            326271,
+            327494,
+            327835,
+            328111,
+            328915,
+            329936
+          ],
+          [
+            332514,
+            334231,
+            334474,
+            335349,
+            336622,
+            339700,
+            340094,
+            340794,
+            343743
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-09-01",
+            "2011-09-08"
+          ],
+          [
+            "2011-09-09",
+            "2011-09-16"
+          ]
+        ],
+        "change_gbp": {
+          "gross": 56050.68,
+          "cancellation_impact": -17027.7,
+          "net": 39022.98
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          12,
+          9
+        ],
+        "detail_source_rows": [
+          [
+            321862,
+            322234,
+            322389,
+            325076,
+            326271,
+            327494,
+            327835,
+            328111,
+            328915,
+            329936
+          ],
+          [
+            332514,
+            334231,
+            334474,
+            335349,
+            336622,
+            339700,
+            340094,
+            340794,
+            343743
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_6_total",
+      "question": "比较 2011-11-20 至 2011-11-30 和 2011-12-01 至 2011-12-08",
+      "tool_args": {
+        "first_start": "2011-11-20",
+        "first_end": "2011-11-30",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        }
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-20",
+            "2011-11-30"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_6_DOT",
+      "question": "比较 2011-11-20 至 2011-11-30 和 2011-12-01 至 2011-12-08，追查 DOT",
+      "tool_args": {
+        "first_start": "2011-11-20",
+        "first_end": "2011-11-30",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "DOT"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        },
+        "detail_counts": [
+          22,
+          14
+        ],
+        "detail_source_rows": [
+          [
+            484494,
+            487152,
+            491016,
+            491475,
+            493022,
+            494730,
+            496550,
+            497170,
+            501737,
+            501762
+          ],
+          [
+            518714,
+            519510,
+            522088,
+            524894,
+            525136,
+            528084,
+            528790,
+            529480,
+            532113,
+            533493
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-20",
+            "2011-11-30"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          22,
+          14
+        ],
+        "detail_source_rows": [
+          [
+            484494,
+            487152,
+            491016,
+            491475,
+            493022,
+            494730,
+            496550,
+            497170,
+            501737,
+            501762
+          ],
+          [
+            518714,
+            519510,
+            522088,
+            524894,
+            525136,
+            528084,
+            528790,
+            529480,
+            532113,
+            533493
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "reference_6_22413",
+      "question": "比较 2011-11-20 至 2011-11-30 和 2011-12-01 至 2011-12-08，追查 22413",
+      "tool_args": {
+        "first_start": "2011-11-20",
+        "first_end": "2011-11-30",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "22413"
+      },
+      "expected": {
+        "status": "verified",
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        },
+        "detail_counts": [
+          6,
+          13
+        ],
+        "detail_source_rows": [
+          [
+            490699,
+            505399,
+            510860,
+            511399,
+            514209,
+            515509
+          ],
+          [
+            519579,
+            520321,
+            520617,
+            520622,
+            522444,
+            523313,
+            525692,
+            526190,
+            527514,
+            530309
+          ]
+        ]
+      },
+      "actual": {
+        "status": "verified",
+        "periods_inclusive": [
+          [
+            "2011-11-20",
+            "2011-11-30"
+          ],
+          [
+            "2011-12-01",
+            "2011-12-08"
+          ]
+        ],
+        "change_gbp": {
+          "gross": -103486.73,
+          "cancellation_impact": -24876.02,
+          "net": -128362.75
+        },
+        "top_code": "AMAZONFEE",
+        "detail_counts": [
+          6,
+          13
+        ],
+        "detail_source_rows": [
+          [
+            490699,
+            505399,
+            510860,
+            511399,
+            514209,
+            515509
+          ],
+          [
+            519579,
+            520321,
+            520617,
+            520622,
+            522444,
+            523313,
+            525692,
+            526190,
+            527514,
+            530309
+          ]
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "empty_2010-12-25",
+      "question": "比较基期和没有交易记录的 2010-12-25",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2010-12-25",
+        "second_end": "2010-12-25"
+      },
+      "expected": {
+        "status": "no_data"
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2010-12-25",
+            "2010-12-25"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "empty_2011-01-01",
+      "question": "比较基期和没有交易记录的 2011-01-01",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-01-01",
+        "second_end": "2011-01-01"
+      },
+      "expected": {
+        "status": "no_data"
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-01-01",
+            "2011-01-01"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "empty_2011-11-05",
+      "question": "比较基期和没有交易记录的 2011-11-05",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-11-05",
+        "second_end": "2011-11-05"
+      },
+      "expected": {
+        "status": "no_data"
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-11-05",
+            "2011-11-05"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "empty_2011-12-03",
+      "question": "比较基期和没有交易记录的 2011-12-03",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-03",
+        "second_end": "2011-12-03"
+      },
+      "expected": {
+        "status": "no_data"
+      },
+      "actual": {
+        "status": "no_data",
+        "periods_inclusive": [
+          [
+            "2011-11-01",
+            "2011-11-08"
+          ],
+          [
+            "2011-12-03",
+            "2011-12-03"
+          ]
+        ],
+        "change_gbp": null,
+        "top_code": null,
+        "detail_counts": [],
+        "detail_source_rows": []
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "missing_end",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期必须写成 YYYY-MM-DD。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "before_dataset",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2010-11-30",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期区间必须有序且位于数据的完整日期范围。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "after_dataset",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2012-01-01"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期区间必须有序且位于数据的完整日期范围。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "impossible_day",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011-11-31",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "day is out of range for month"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "bad_separator",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011/11/01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "Invalid isoformat string: '2011/11/01'"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "date_not_text",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": 20111101,
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "日期必须写成 YYYY-MM-DD。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "blank_code",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "  "
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "商品编码必须是 1 至 32 个字符的文本。"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "id": "long_code",
+      "question": "检验工具参数拒绝规则",
+      "tool_args": {
+        "first_start": "2011-11-01",
+        "first_end": "2011-11-08",
+        "second_start": "2011-12-01",
+        "second_end": "2011-12-08",
+        "detail_code": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "expected": {
+        "status": "invalid_args"
+      },
+      "actual": {
+        "status": "invalid_args",
+        "message": "商品编码必须是 1 至 32 个字符的文本。"
+      },
+      "passed": true,
+      "mismatches": []
+    }
+  ]
+}

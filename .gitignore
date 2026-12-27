@@ -1,0 +1,11 @@
+.venv/
+work/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+practice/*.xlsx
+practice/cleaned_sales.csv
+practice/online_retail_sample_cleaned.csv
