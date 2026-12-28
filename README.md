@@ -82,9 +82,17 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8504/reconciliation' -Cont
 | 验收记录 | 结果 |
 | --- | --- |
 | 固定参数评测 | [40/40，含独立 Pandas 基准](evaluation/reconciliation_20261227T072139455088Z.json) |
-| pytest | 11 项通过。Streamlit 使用模拟模型与真实交易数据，FastAPI 使用真实交易数据 |
+| pytest 本地演示基线 | 11 项通过。Streamlit 使用模拟模型与真实交易数据，FastAPI 使用真实交易数据 |
 | DeepSeek 首轮联网评测 | [5/6，缺少年份题失败](evaluation/reconciliation_model_20261220T065827361671Z.json) |
 | 修复后的整组联网验收 | [6/6，Streamlit 页面通过](evaluation/reconciliation_model_20261227T142222006125Z.json)。缺少年份题由本地规则追问。页面实测净额增加 £35,096.42，并返回 AMAZONFEE 的 4 条明细 |
+
+### 复现工具参数异常
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q practice -k "rejected_tool_arguments or corrected_tool_arguments or rejects_invalid_model_date"
+```
+
+测试用模拟响应让模型误填 `second_end = 2011-12-09`。这一天只有部分记录。命令行应给出日期越界的失败原因，且不请求确认、不执行对账 SQL。Streamlit 应提示参数未通过校验，不显示确认按钮。测试还覆盖无效 JSON、不可能的日期、未知字段和错误的编码类型。模型改正参数后，仍需用户确认才查询。
 
 ## 面试演示顺序
 

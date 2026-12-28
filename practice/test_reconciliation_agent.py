@@ -41,12 +41,15 @@ def db():
         yield connection
 
 
-def model_reply(**arguments):
-    if arguments:
+def model_reply(*, raw_arguments=None, **arguments):
+    if raw_arguments is not None or arguments:
         payload = {
             "id": "call-1",
             "type": "function",
-            "function": {"name": "compare_sales", "arguments": json.dumps(arguments)},
+            "function": {
+                "name": "compare_sales",
+                "arguments": raw_arguments if raw_arguments is not None else json.dumps(arguments),
+            },
         }
         call = SimpleNamespace(
             id=payload["id"], function=SimpleNamespace(**payload["function"]),
@@ -85,6 +88,39 @@ def test_cancelled_confirmation_does_not_query():
     assert result is None and details == []
     confirm.assert_called_once()
     db.execute.assert_not_called()
+
+
+@pytest.mark.parametrize(("raw_arguments", "reason"), [
+    ('{"first_start":', "有效的 JSON"),
+    (json.dumps({**PERIOD_ARGS, "first_start": "2011-11-31"}), "有效日期"),
+    (json.dumps({**PERIOD_ARGS, "second_end": "2011-12-09"}), "完整日期范围"),
+    (json.dumps({**PERIOD_ARGS, "country": "France"}), "未知字段"),
+    (json.dumps({**PERIOD_ARGS, "detail_code": 123}), "编码必须"),
+], ids=["malformed-json", "impossible-date", "incomplete-day", "unknown-field", "invalid-code"])
+def test_rejected_tool_arguments_do_not_confirm_or_query(raw_arguments, reason):
+    client, db, confirm = Mock(), Mock(), Mock()
+    client.chat.completions.create.side_effect = [model_reply(raw_arguments=raw_arguments), model_reply()]
+
+    answer, result, details = run_agent(client, db, "比较 2011 年的两期", confirm)
+
+    assert result is None and details == []
+    confirm.assert_not_called()
+    db.execute.assert_not_called()
+    assert "对账未完成" in answer and reason in answer
+
+
+def test_corrected_tool_arguments_still_require_confirmation(db):
+    client, confirm = Mock(), Mock(return_value=True)
+    client.chat.completions.create.side_effect = [
+        model_reply(**{**PERIOD_ARGS, "second_end": "2011-12-09"}),
+        model_reply(**PERIOD_ARGS),
+        model_reply(),
+    ]
+
+    answer, result, details = run_agent(client, db, "比较 2011 年的两期", confirm)
+
+    confirm.assert_called_once_with((("2011-11-01", "2011-11-08"), ("2011-12-01", "2011-12-08")))
+    assert answer == "对账完成" and result["change_gbp"]["net"] == 40 and details == []
 
 
 def test_followup_cannot_change_confirmed_dates(db):

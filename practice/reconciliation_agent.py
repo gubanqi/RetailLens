@@ -56,13 +56,22 @@ def year_clarification(question):
 
 
 def parse_comparison(raw_args):
-    args = json.loads(raw_args)
+    try:
+        args = json.loads(raw_args)
+    except json.JSONDecodeError as error:
+        raise ValueError("工具参数必须是有效的 JSON。") from error
     if not isinstance(args, dict) or set(args) - {*DATE_FIELDS, "detail_code"}:
         raise ValueError("工具参数包含未知字段或格式无效。")
     dates = []
     for field in DATE_FIELDS:
         value = args.get(field)
-        if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+        if not isinstance(value, str):
+            raise ValueError("日期必须写成 YYYY-MM-DD。")
+        try:
+            parsed = date.fromisoformat(value)
+        except ValueError as error:
+            raise ValueError("日期必须是有效日期，格式为 YYYY-MM-DD。") from error
+        if parsed.isoformat() != value:
             raise ValueError("日期必须写成 YYYY-MM-DD。")
         dates.append(value)
     first_start, first_end, second_start, second_end = dates
@@ -151,6 +160,8 @@ def run_agent(client, db, question, confirm_periods):
     local_details = []
     verified_result = None
     confirmed_periods = None
+    last_tool_error = None
+    answer = "已达到模型调用上限。"
     for _ in range(4):
         response = client.chat.completions.create(
             model="deepseek-flash",
@@ -161,7 +172,8 @@ def run_agent(client, db, question, confirm_periods):
         )
         message = response.choices[0].message
         if not message.tool_calls:
-            return message.content, verified_result, local_details
+            answer = message.content
+            break
         messages.append({
             "role": "assistant",
             "content": message.content,
@@ -179,17 +191,21 @@ def run_agent(client, db, question, confirm_periods):
                 elif periods != confirmed_periods:
                     raise ValueError("后续工具调用必须沿用已确认的两个日期区间。")
                 result, details = compare_sales(db, confirmed_periods, code)
+                last_tool_error = None
                 if result["status"] == "verified":
                     verified_result = result
                 local_details.extend(details)
             except ValueError as error:
-                result = {"status": "error", "message": str(error)}
+                last_tool_error = str(error)
+                result = {"status": "error", "message": last_tool_error}
             messages.append({
                 "role": "tool",
                 "tool_call_id": call.id,
                 "content": json.dumps(result, ensure_ascii=False),
             })
-    return "已达到模型调用上限。", verified_result, local_details
+    if verified_result is None and last_tool_error is not None:
+        answer = f"对账未完成：{last_tool_error}"
+    return answer, verified_result, local_details
 
 
 def confirm_in_terminal(periods):
@@ -211,7 +227,7 @@ def main():
         answer, verified_result, details = run_agent(client, db, question, confirm_in_terminal)
     if verified_result:
         print("已核对的本地计算：", json.dumps(verified_result, ensure_ascii=False))
-    print("模型回复：", answer or "没有返回文字。")
+    print("对账回复：", answer or "没有返回文字。")
     for period, count, rows in details:
         print(f"本地交易明细 {period[0]} 至 {period[1]}（含首尾）｜展示 {len(rows)}/{count} 条")
         for row in rows:

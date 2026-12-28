@@ -190,7 +190,9 @@ def extract_scope():
     except APIError:
         periods, code, message = None, None, "DeepSeek 请求失败。请检查凭证、网络或额度后重试。"
     except ValueError:
-        periods, code, message = None, None, "日期解析未通过校验。请写明两期的年份、起止日期和比较方向。"
+        periods, code, message = None, None, (
+            "模型返回的对账参数未通过校验。请核对两期的年份、起止日期、比较方向和明细编码后重试。"
+        )
     st.session_state.proposed_periods = periods
     st.session_state.requested_code = code
     st.session_state.scope_message = message
