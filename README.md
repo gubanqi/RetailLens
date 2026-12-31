@@ -2,6 +2,12 @@
 
 2011 年 12 月前八天比 11 月同期多卖了多少？输入两个期间，核对基期和对比期后，系统用 SQLite 计算净额变化。可以继续查看商品与国家贡献、异常发票和 Excel 原始行。示例和固定参数接口均可离线使用。
 
+**[▶ 观看 42 秒演示](https://raw.githubusercontent.com/gubanqi/RetailLens/main/docs/demo.mp4)** · 1080p · 中文字幕 · 无声 · [MP4 文件](docs/demo.mp4)
+
+[![RetailLens 对账总览，净销售额增加 £35,096.42](docs/demo.png)](https://raw.githubusercontent.com/gubanqi/RetailLens/main/docs/demo.mp4)
+
+使用 UCI Online Retail 交易数据和本地固定示例，演示如何确认比较方向、拆解净额变化，再回查发票与 Excel 原始行。
+
 ## 先跑一次示例
 
 在项目根目录打开 Windows PowerShell，使用 Python 3.12。下载 [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail)，解压后保留原始行序，将工作簿放到 `practice/Online Retail.xlsx`。
