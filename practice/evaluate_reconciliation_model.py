@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from openai import APIError, OpenAI
 
 from evaluate_reconciliation import FORWARD, REVERSE
-from reconciliation_agent import run_agent
+from reconciliation_agent import completion_incomplete, run_agent
 from reconciliation_real_sql import open_transactions
 
 
@@ -35,34 +35,40 @@ PAGE_QUESTION = (
 
 
 def reply_matches_amounts(reply, expected):
-    normalized = reply.replace(",", "").replace("，", "")
-    values = re.findall(r"(?<![\d.])\d+(?:\.\d+)?(?![\d.])", normalized)
-    present = {float(value) for value in values}
-    if not all(abs(value) in present for value in expected.values()):
-        return False
-    words = (
-        r"下降|减少|降低|低于|少了|净减"
-        if expected["net"] < 0
-        else r"上升|增加|增长|高于|多了|净增"
+    """独立解析本地模板，逐项核对方向和金额，不接受附加的自由结论。"""
+    metric = r"(增加|减少|持平) £(\d{1,3}(?:,\d{3})*\.\d{2})。"
+    match = re.fullmatch(
+        rf"净销售额{metric}成交额{metric}取消交易使净额{metric}"
+        r"(?:已查询本地明细：[A-Za-z0-9._ /、-]+。)?", reply
     )
-    sign = "[−-]" if expected["net"] < 0 else r"\+"
-    net = re.escape(f"{abs(expected['net']):.2f}")
-    return bool(re.search(
-        rf"(?:(?:{words})[^\d\n]{{0,12}}|{sign}\s*£?){net}(?![\d.])",
-        normalized,
-    ))
+    if not match:
+        return False
+    for index, field in enumerate(("net", "gross", "cancellation_impact")):
+        direction, amount = match.group(2 * index + 1, 2 * index + 2)
+        value = expected[field]
+        if direction != ("增加" if value > 0 else "减少" if value < 0 else "持平"):
+            return False
+        if float(amount.replace(",", "")) != abs(value):
+            return False
+    return True
 
 
 def evaluate_case(client, db, case):
     case_id, question, expected_periods, expected_amounts, detail_code = case
     proposals, tool_names = [], []
+    finish_reasons = []
+    generation_complete = True
 
     def confirm(periods):
         proposals.append(periods)
         return periods == expected_periods
 
     def create(**kwargs):
+        nonlocal generation_complete
         response = client.chat.completions.create(**kwargs)
+        finish_reasons.append(getattr(response.choices[0], "finish_reason", None))
+        if completion_incomplete(response.choices[0]):
+            generation_complete = False
         message = response.choices[0].message
         tool_names.extend(call.function.name for call in message.tool_calls or [])
         return response
@@ -108,7 +114,9 @@ def evaluate_case(client, db, case):
     return {
         "id": case_id,
         "question": question,
-        "status": "passed" if date_ok and tool_ok is not False and answer_ok else "failed",
+        "status": "passed" if date_ok and tool_ok is not False and answer_ok and generation_complete else "failed",
+        "finish_reasons": finish_reasons,
+        "generation_complete": generation_complete,
         "date_ok": date_ok,
         "clarification_source": "local_year_check" if case_id == "missing_year" and not tool_names else None,
         "tool_ok": tool_ok,
@@ -185,7 +193,7 @@ def main():
     report = {
         "mode": "live_model_with_local_sql",
         "model": "deepseek-flash",
-        "scoring": "日期精确匹配，工具金额与指定明细精确匹配，最终文字用金额及方向词自动筛查",
+        "scoring": "分别检查日期、工具金额、指定明细、模型结束原因和本地结论中三个指标的方向及金额",
         "evaluated_at_utc": timestamp.isoformat(),
         "passed": passed,
         "executed": len(results),

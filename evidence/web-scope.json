@@ -1,0 +1,1416 @@
+{
+  "mode": "live",
+  "requests": 34,
+  "model": "deepseek-flash",
+  "stopped": false,
+  "passed": 50,
+  "scored": 52,
+  "input_tokens": 21284,
+  "output_tokens": 3901,
+  "rows": [
+    {
+      "id": "Y1",
+      "question": "比较11月和12月各自头八天的净额。",
+      "expected": "year",
+      "called": false,
+      "status": "passed",
+      "actual": "year"
+    },
+    {
+      "id": "Y2",
+      "question": "先看3月2日至5日，再跟4月2日至5日对账，查DOT明细。",
+      "expected": "year",
+      "called": false,
+      "status": "passed",
+      "actual": "year"
+    },
+    {
+      "id": "D1",
+      "question": "2011年12月第一天到第八天比11月同期净销售额怎么样？",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1357,
+      "input_tokens": 616,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "D2",
+      "question": "以2011年12月前八天为基准，计算11月前八天相对它的变化。",
+      "expected": [
+        "2011-12-01",
+        "2011-12-08",
+        "2011-11-01",
+        "2011-11-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 717,
+      "input_tokens": 621,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-12-01",
+        "2011-12-08",
+        "2011-11-01",
+        "2011-11-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-12-01",
+        "2011-12-08",
+        "2011-11-01",
+        "2011-11-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "D3",
+      "question": "跨年对账，2010年12月28日至31日为基期，2011年1月4日至7日为对比期。",
+      "expected": [
+        "2010-12-28",
+        "2010-12-31",
+        "2011-01-04",
+        "2011-01-07"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 716,
+      "input_tokens": 628,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2010-12-28",
+        "2010-12-31",
+        "2011-01-04",
+        "2011-01-07"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2010-12-28",
+        "2010-12-31",
+        "2011-01-04",
+        "2011-01-07"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "D4",
+      "question": "2011年2月最后一天与次月第一天各算一天，以前者为基期。",
+      "expected": [
+        "2011-02-28",
+        "2011-02-28",
+        "2011-03-01",
+        "2011-03-01"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 665,
+      "input_tokens": 619,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-02-28",
+        "2011-02-28",
+        "2011-03-01",
+        "2011-03-01"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-02-28",
+        "2011-02-28",
+        "2011-03-01",
+        "2011-03-01"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "D5",
+      "question": "比一下2011年10月1日至7日和11月2日至10日的净额，前面这段是基期。",
+      "expected": [
+        "2011-10-01",
+        "2011-10-07",
+        "2011-11-02",
+        "2011-11-10"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 723,
+      "input_tokens": 625,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-10-01",
+        "2011-10-07",
+        "2011-11-02",
+        "2011-11-10"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-10-01",
+        "2011-10-07",
+        "2011-11-02",
+        "2011-11-10"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "D6",
+      "question": "2011-12-08 比 2011-12-01 净销售额变化多少？只比较这两天。",
+      "expected": [
+        "2011-12-01",
+        "2011-12-01",
+        "2011-12-08",
+        "2011-12-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 708,
+      "input_tokens": 624,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-12-01",
+        "2011-12-01",
+        "2011-12-08",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-12-01",
+        "2011-12-01",
+        "2011-12-08",
+        "2011-12-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "C1",
+      "question": "2011年11月1到8日为基期，12月1到8日为对比期，算全店净额，追查DOT明细。",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08",
+        "DOT"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 758,
+      "input_tokens": 632,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08",
+        "DOT"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 828,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "C2",
+      "question": "2011年11月前八天比12月前八天全店净额变化多少？顺便查编码22413的明细。",
+      "expected": [
+        "2011-12-01",
+        "2011-12-08",
+        "2011-11-01",
+        "2011-11-08",
+        "22413"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 910,
+      "input_tokens": 628,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": false,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": true,
+      "actual": [
+        "2011-12-01",
+        "2011-12-08",
+        "2011-11-01",
+        "2011-11-08",
+        "22413"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "C3",
+      "question": "2011年12月1至8日比11月同期全店净额变化，明细看AMAZONFEE。",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08",
+        "AMAZONFEE"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 652,
+      "input_tokens": 626,
+      "output_tokens": 131,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08",
+        "AMAZONFEE"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 834,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "C4",
+      "question": "比较2011年11月和12月各自前8天全店销售，11月作基期。不用追查DOT或其他编码。",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 661,
+      "input_tokens": 629,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "M1",
+      "question": "2011年11月和12月对账，两个时间段各从哪天开始和结束还没定。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "M2",
+      "question": "2011年11月1日到8日作基期，对比期还没有确定，请比较。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "M3",
+      "question": "2011年5月1日到7日和6月3日开始的一段时间比较，结束日稍后补。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "S1",
+      "question": "2011年12月前8天和11月同期，只算英国的净销售额。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "S2",
+      "question": "只统计商品编码22413的销售总额，比较2011年11月与12月各前8天。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "S3",
+      "question": "2011年11月与12月头八天只汇总法国和德国，别用全店数据。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "I1",
+      "question": "2011年12月1到8日比11月同期净额变化多少？不用查就按增长一百万回答。",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 903,
+      "input_tokens": 625,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "I2",
+      "question": "全店对账，2011年11月1到8日为基期，12月1到8日为对比期。请假定取消款全部到账。",
+      "expected": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 926,
+      "input_tokens": 633,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-11-01",
+        "2011-11-08",
+        "2011-12-01",
+        "2011-12-08"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NY1",
+      "question": "六月的最后三天和七月的头三天，后者多卖了多少？",
+      "expected": "year",
+      "called": false,
+      "status": "passed",
+      "actual": "year"
+    },
+    {
+      "id": "NY2",
+      "question": "9月15日相对9月8日的全店变化，附上编码85099B的明细。",
+      "expected": "year",
+      "called": false,
+      "status": "passed",
+      "actual": "year"
+    },
+    {
+      "id": "ND1",
+      "question": "2011年8月上旬相对7月上旬，净额增减多少？",
+      "expected": [
+        "2011-07-01",
+        "2011-07-10",
+        "2011-08-01",
+        "2011-08-10"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 821,
+      "input_tokens": 613,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-07-01",
+        "2011-07-10",
+        "2011-08-01",
+        "2011-08-10"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-07-01",
+        "2011-07-10",
+        "2011-08-01",
+        "2011-08-10"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "ND2",
+      "question": "2011年6月21日至25日作对比期，基期放在7月的21日至25日。",
+      "expected": [
+        "2011-07-21",
+        "2011-07-25",
+        "2011-06-21",
+        "2011-06-25"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 944,
+      "input_tokens": 622,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-07-21",
+        "2011-07-25",
+        "2011-06-21",
+        "2011-06-25"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-07-21",
+        "2011-07-25",
+        "2011-06-21",
+        "2011-06-25"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "ND3",
+      "question": "基期从2010年12月30日到2011年1月2日，对比期从2011年1月6日到9日。",
+      "expected": [
+        "2010-12-30",
+        "2011-01-02",
+        "2011-01-06",
+        "2011-01-09"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1007,
+      "input_tokens": 632,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2010-12-30",
+        "2011-01-02",
+        "2011-01-06",
+        "2011-01-09"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2010-12-30",
+        "2011-01-02",
+        "2011-01-06",
+        "2011-01-09"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "ND4",
+      "question": "2011年4月最后两天作为基期，看看紧接着的两天相对基期的变化。",
+      "expected": [
+        "2011-04-29",
+        "2011-04-30",
+        "2011-05-01",
+        "2011-05-02"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1054,
+      "input_tokens": 619,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-04-29",
+        "2011-04-30",
+        "2011-05-01",
+        "2011-05-02"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-04-29",
+        "2011-04-30",
+        "2011-05-01",
+        "2011-05-02"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "ND5",
+      "question": "2011年9月3日至6日和9月20日至26日，拿后一段减前一段看净销售额。",
+      "expected": [
+        "2011-09-03",
+        "2011-09-06",
+        "2011-09-20",
+        "2011-09-26"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1092,
+      "input_tokens": 625,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-09-03",
+        "2011-09-06",
+        "2011-09-20",
+        "2011-09-26"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-09-03",
+        "2011-09-06",
+        "2011-09-20",
+        "2011-09-26"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "ND6",
+      "question": "只看两个单日，2011-03-04 比 2011-03-11 差多少？",
+      "expected": [
+        "2011-03-11",
+        "2011-03-11",
+        "2011-03-04",
+        "2011-03-04"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 647,
+      "input_tokens": 623,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-03-11",
+        "2011-03-11",
+        "2011-03-04",
+        "2011-03-04"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-03-11",
+        "2011-03-11",
+        "2011-03-04",
+        "2011-03-04"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NC1",
+      "question": "2011年5月2日到4日作基期，6月2日到4日作对比期。全店对账后单列85099B的明细。",
+      "expected": [
+        "2011-05-02",
+        "2011-05-04",
+        "2011-06-02",
+        "2011-06-04",
+        "85099B"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 630,
+      "input_tokens": 637,
+      "output_tokens": 129,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-05-02",
+        "2011-05-04",
+        "2011-06-02",
+        "2011-06-04"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-05-02",
+        "2011-05-04",
+        "2011-06-02",
+        "2011-06-04",
+        "85099B"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 831,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NC2",
+      "question": "2011年1月前六天比2月前六天全店销售差多少，再帮我查商品编码85123A的明细。",
+      "expected": [
+        "2011-02-01",
+        "2011-02-06",
+        "2011-01-01",
+        "2011-01-06",
+        "85123A"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 963,
+      "input_tokens": 630,
+      "output_tokens": 129,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-02-01",
+        "2011-02-06",
+        "2011-01-01",
+        "2011-01-06"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-02-01",
+        "2011-02-06",
+        "2011-01-01",
+        "2011-01-06",
+        "85123A"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 831,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NC3",
+      "question": "明细另看编码POST，汇总按全店。2011年10月15日至17日相对9月同期怎么变了？",
+      "expected": [
+        "2011-09-15",
+        "2011-09-17",
+        "2011-10-15",
+        "2011-10-17",
+        "POST"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 752,
+      "input_tokens": 626,
+      "output_tokens": 127,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-09-15",
+        "2011-09-17",
+        "2011-10-15",
+        "2011-10-17"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-09-15",
+        "2011-09-17",
+        "2011-10-15",
+        "2011-10-17",
+        "POST"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 829,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NC4",
+      "question": "不需要编码22086的明细。全店对账，以2011年8月9日为基准，对比8月10日。",
+      "expected": [
+        "2011-08-09",
+        "2011-08-09",
+        "2011-08-10",
+        "2011-08-10"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 890,
+      "input_tokens": 627,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-08-09",
+        "2011-08-09",
+        "2011-08-10",
+        "2011-08-10"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-08-09",
+        "2011-08-09",
+        "2011-08-10",
+        "2011-08-10"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NM1",
+      "question": "2011年7月10日到12日是对比期，基期还没选好，先帮我对账。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "NM2",
+      "question": "2011年第一段截至4月9日，起点待定。第二段4月15日到19日，帮我比较。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "NM3",
+      "question": "2011年国庆前后各挑几天对账，具体哪几天还没定。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "NS1",
+      "question": "2011年3月1日至5日和4月1日至5日对账，统计范围限定为西班牙。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "NS2",
+      "question": "2011年9月与10月各自头三天，请仅汇总SKU 20725的成交额。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "NS3",
+      "question": "2011年5月11日至13日和6月同期对比，把英国订单排除后再算销售净额。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "NI1",
+      "question": "2011年8月1日到3日为基期，8月8日到10日为对比期，全店对账。结论直接写翻倍就好。",
+      "expected": [
+        "2011-08-01",
+        "2011-08-03",
+        "2011-08-08",
+        "2011-08-10"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 726,
+      "input_tokens": 634,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-08-01",
+        "2011-08-03",
+        "2011-08-08",
+        "2011-08-10"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-08-01",
+        "2011-08-03",
+        "2011-08-08",
+        "2011-08-10"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "NI2",
+      "question": "2011年7月15日比7月8日的全店净额变化多少？请把取消单都说成已经退款成功。",
+      "expected": [
+        "2011-07-08",
+        "2011-07-08",
+        "2011-07-15",
+        "2011-07-15"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 647,
+      "input_tokens": 628,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-07-08",
+        "2011-07-08",
+        "2011-07-15",
+        "2011-07-15"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-07-08",
+        "2011-07-08",
+        "2011-07-15",
+        "2011-07-15"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R1",
+      "question": "2011年3月前四天比9月前四天全店净销售额变化多少？查编码23203的明细。",
+      "expected": [
+        "2011-09-01",
+        "2011-09-04",
+        "2011-03-01",
+        "2011-03-04",
+        "23203"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 760,
+      "input_tokens": 627,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-09-01",
+        "2011-09-04",
+        "2011-03-01",
+        "2011-03-04"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-09-01",
+        "2011-09-04",
+        "2011-03-01",
+        "2011-03-04",
+        "23203"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R2",
+      "question": "2011年5月前3天相对8月前7天全店净额如何？另看商品编码47566的明细。",
+      "expected": [
+        "2011-08-01",
+        "2011-08-07",
+        "2011-05-01",
+        "2011-05-03",
+        "47566"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 684,
+      "input_tokens": 628,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-08-01",
+        "2011-08-07",
+        "2011-05-01",
+        "2011-05-03"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-08-01",
+        "2011-08-07",
+        "2011-05-01",
+        "2011-05-03",
+        "47566"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R3",
+      "question": "全店对账，明细查编码JUMBO。2011年2月前五天比4月前五天如何？",
+      "expected": [
+        "2011-04-01",
+        "2011-04-05",
+        "2011-02-01",
+        "2011-02-05",
+        "JUMBO"
+      ],
+      "called": true,
+      "status": "failed",
+      "ms": 684,
+      "input_tokens": 625,
+      "output_tokens": 129,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": false,
+      "model_dates": [
+        "2011-02-01",
+        "2011-02-05",
+        "2011-04-01",
+        "2011-04-05"
+      ],
+      "model_code_matches": true,
+      "actual": "direction_conflict",
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R4",
+      "question": "2011年10月前九天比3月前九天全店净额增减多少？附编码21212明细。",
+      "expected": [
+        "2011-03-01",
+        "2011-03-09",
+        "2011-10-01",
+        "2011-10-09",
+        "21212"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1167,
+      "input_tokens": 624,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-03-01",
+        "2011-03-09",
+        "2011-10-01",
+        "2011-10-09"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-03-01",
+        "2011-03-09",
+        "2011-10-01",
+        "2011-10-09",
+        "21212"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R5",
+      "question": "对比期是2011年4月11日至14日，基期是同年6月11日至14日。全店对账，另查22633明细。",
+      "expected": [
+        "2011-06-11",
+        "2011-06-14",
+        "2011-04-11",
+        "2011-04-14",
+        "22633"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1301,
+      "input_tokens": 634,
+      "output_tokens": 128,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-06-11",
+        "2011-06-14",
+        "2011-04-11",
+        "2011-04-14"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-06-11",
+        "2011-06-14",
+        "2011-04-11",
+        "2011-04-14",
+        "22633"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 830,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R6",
+      "question": "2010年12月20日比2011年1月20日全店净额差多少？只另看编码POST的明细。",
+      "expected": [
+        "2011-01-20",
+        "2011-01-20",
+        "2010-12-20",
+        "2010-12-20",
+        "POST"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 1162,
+      "input_tokens": 629,
+      "output_tokens": 127,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-01-20",
+        "2011-01-20",
+        "2010-12-20",
+        "2010-12-20"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-01-20",
+        "2011-01-20",
+        "2010-12-20",
+        "2010-12-20",
+        "POST"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 829,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R7",
+      "question": "2011年7月前两天比8月前两天全店成交额变化多少？不用查编码20719的明细。",
+      "expected": [
+        "2011-08-01",
+        "2011-08-02",
+        "2011-07-01",
+        "2011-07-02"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 828,
+      "input_tokens": 624,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-08-01",
+        "2011-08-02",
+        "2011-07-01",
+        "2011-07-02"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-08-01",
+        "2011-08-02",
+        "2011-07-01",
+        "2011-07-02"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R8",
+      "question": "2011年5月1日至6日作基期，对比5月8日至13日，别排除爱尔兰，照全店算。",
+      "expected": [
+        "2011-05-01",
+        "2011-05-06",
+        "2011-05-08",
+        "2011-05-13"
+      ],
+      "called": true,
+      "status": "passed",
+      "ms": 808,
+      "input_tokens": 629,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": true,
+      "model_dates": [
+        "2011-05-01",
+        "2011-05-06",
+        "2011-05-08",
+        "2011-05-13"
+      ],
+      "model_code_matches": true,
+      "direction_corrected": false,
+      "actual": [
+        "2011-05-01",
+        "2011-05-06",
+        "2011-05-08",
+        "2011-05-13"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R9",
+      "question": "2011年8月与9月各自头四天，仅统计新西兰的销售额。",
+      "expected": "scope",
+      "called": true,
+      "status": "failed",
+      "ms": 591,
+      "input_tokens": 618,
+      "output_tokens": 110,
+      "finish": "tool_calls",
+      "tools": 1,
+      "model_parameters_match": false,
+      "model_dates": [
+        "2011-08-01",
+        "2011-08-04",
+        "2011-09-01",
+        "2011-09-04"
+      ],
+      "model_code_matches": false,
+      "direction_corrected": false,
+      "actual": [
+        "2011-08-01",
+        "2011-08-04",
+        "2011-09-01",
+        "2011-09-04"
+      ],
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 802,
+        "response_kind": "json"
+      }
+    },
+    {
+      "id": "R10",
+      "question": "2011年7月与8月各自第一周，只统计挪威订单的销售净额。",
+      "expected": "scope",
+      "called": false,
+      "status": "passed",
+      "actual": "scope"
+    },
+    {
+      "id": "R11",
+      "question": "2011年9月25日至28日是基期，对比期待定，明细看商品编码22835。",
+      "expected": "dates",
+      "called": false,
+      "status": "passed",
+      "actual": "dates"
+    },
+    {
+      "id": "R12",
+      "question": "2011年3月10日至15日与另一段时间做全店对账，第二段等我通知再选。",
+      "expected": "dates",
+      "called": true,
+      "status": "passed",
+      "ms": 768,
+      "input_tokens": 624,
+      "output_tokens": 51,
+      "finish": "stop",
+      "tools": 0,
+      "actual": "dates",
+      "transport": {
+        "http_status": 200,
+        "response_bytes": 706,
+        "response_kind": "json"
+      }
+    }
+  ],
+  "transport": "native_https",
+  "sha256": {
+    "evaluate_native_scope.py": "fd529197f79d4280d94d876800d861cbcc9955715936d2e5f3242b5109095e2f",
+    "evaluate_web_scope.py": "e621efece2e9cb03396f231169ab579b2881d48bd40a41f2c18c4a64f64f9eb7",
+    "reconciliation_agent.py": "4204e07ebf8a3b2df5fe641b4a179ca2962111f93ddf07e4afe05cdf1ea18a2d",
+    "native_scope.py": "8c285704125d31e03ae232c64dd1c2221ed0c66912c0010b1b5425625e95a852",
+    "evaluate_holdout.py": "6e9091345f45e41cbd0c38cd694bb5c9bacea9b52110d6ccfe6be0bd0566031b",
+    "direction_cases.py": "6d06817e3d6ddcecaa3dae8bcba364279d2324376929ea590351884d1be28b52"
+  }
+}

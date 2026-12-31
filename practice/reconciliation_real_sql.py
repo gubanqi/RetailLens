@@ -1,4 +1,5 @@
 from contextlib import closing, contextmanager
+from hashlib import file_digest
 from math import fsum, isclose
 from pathlib import Path
 import sqlite3
@@ -126,13 +127,21 @@ def print_product_changes(db, period_totals):
         )
 
 
-@contextmanager
-def open_transactions():
-    excel_path = Path(__file__).with_name("Online Retail.xlsx")
+WORKBOOK = Path(__file__).with_name("Online Retail.xlsx")
+SNAPSHOT_DIR = WORKBOOK.parents[1] / "work" / "transactions"
+
+
+def workbook_version(excel_path=WORKBOOK):
+    with excel_path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def _import_workbook(db, excel_path):
+    fields = {"InvoiceNo", "StockCode", "Description", "InvoiceDate",
+              "Quantity", "UnitPrice", "Country"}
     records = pd.read_excel(
         excel_path,
-        usecols=["InvoiceNo", "StockCode", "Description", "InvoiceDate",
-                 "Quantity", "UnitPrice"],
+        usecols=fields.__contains__,
         dtype={"InvoiceNo": "string", "StockCode": "string"},
     )
     records["is_cancelled"] = records["InvoiceNo"].str.startswith(
@@ -142,9 +151,46 @@ def open_transactions():
         "%Y-%m-%d %H:%M:%S"
     )
     records["source_row"] = records.index + 2
+    if "Country" not in records:
+        records["Country"] = None
 
-    with closing(sqlite3.connect(":memory:")) as db:
-        records.to_sql("transactions", db, index=False)
+    db.execute("""
+        CREATE TABLE transactions (
+            source_row INTEGER PRIMARY KEY, StockCode TEXT, InvoiceNo TEXT,
+            InvoiceDate TEXT, Description TEXT, Quantity INTEGER,
+            UnitPrice REAL, is_cancelled INTEGER, Country TEXT
+        )
+    """)
+    columns = ["source_row", "StockCode", "InvoiceNo", "InvoiceDate",
+               "Description", "Quantity", "UnitPrice", "is_cancelled", "Country"]
+    values = records[columns].astype(object)
+    db.executemany(
+        "INSERT INTO transactions VALUES (?,?,?,?,?,?,?,?,?)",
+        values.where(values.notna(), None).itertuples(index=False, name=None),
+    )
+    db.execute("CREATE INDEX by_date ON transactions(InvoiceDate)")
+    db.execute("CREATE INDEX by_code_date ON transactions(StockCode, InvoiceDate)")
+
+
+@contextmanager
+def open_transactions(excel_path=WORKBOOK, snapshot_dir=SNAPSHOT_DIR, *, expected_version=None):
+    """One immutable snapshot per workbook and import schema, one connection per caller."""
+    version = workbook_version(excel_path)
+    if expected_version is not None and expected_version != version:
+        raise ValueError("原始工作簿已更新，请重新分析。")
+    snapshot_dir.mkdir(parents=True, exist_ok=True)
+    snapshot = snapshot_dir / f"v2-{version}.sqlite3"
+    # 同时启动两个入口时由 SQLite 串行构建。中断后未提交的数据不会成为可读快照。
+    with closing(sqlite3.connect(snapshot, timeout=120)) as writer:
+        if writer.execute("PRAGMA user_version").fetchone()[0] == 0:
+            with writer:
+                writer.execute("BEGIN IMMEDIATE")
+                if writer.execute("PRAGMA user_version").fetchone()[0] == 0:
+                    _import_workbook(writer, excel_path)
+                    if workbook_version(excel_path) != version:
+                        raise ValueError("导入期间工作簿已更新，请重新分析。")
+                    writer.execute("PRAGMA user_version = 2")
+    with closing(sqlite3.connect(snapshot.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("PRAGMA query_only = ON")
         yield db
 

@@ -120,7 +120,7 @@ def test_corrected_tool_arguments_still_require_confirmation(db):
     answer, result, details = run_agent(client, db, "比较 2011 年的两期", confirm)
 
     confirm.assert_called_once_with((("2011-11-01", "2011-11-08"), ("2011-12-01", "2011-12-08")))
-    assert answer == "对账完成" and result["change_gbp"]["net"] == 40 and details == []
+    assert "净销售额增加 £40.00" in answer and result["change_gbp"]["net"] == 40 and details == []
 
 
 def test_followup_cannot_change_confirmed_dates(db):
@@ -146,3 +146,84 @@ def test_missing_year_asks_before_calling_model():
     client.chat.completions.create.assert_not_called()
     db.execute.assert_not_called()
     confirm.assert_not_called()
+
+
+def test_reject_wrong_metric_or_direction():
+    from evaluate_reconciliation_model import FORWARD, reply_matches_amounts
+
+    good = "净销售额增加 £35,096.42。成交额增加 £49,761.35。取消交易使净额减少 £14,664.93。"
+    assert reply_matches_amounts(good, FORWARD)
+    for bad in (
+        good.replace("成交额增加", "成交额减少"),
+        good.replace("净额减少", "净额增加"),
+        good.replace("49,761.35", "X").replace("14,664.93", "49,761.35").replace("X", "14,664.93"),
+        good + "已退款到账。",
+    ):
+        assert not reply_matches_amounts(bad, FORWARD)
+
+
+def test_final_answer_uses_verified_numbers_only(db):
+    client = Mock()
+    bad = model_reply()
+    bad.choices[0].message.content = "净额减少 £40，已退款到账。"
+    client.chat.completions.create.side_effect = [model_reply(**PERIOD_ARGS), bad]
+    answer, result, _ = run_agent(client, db, "比较2011年两期", lambda _: True)
+    assert "净销售额增加 £40.00" in answer and "退款到账" not in answer
+    assert result["change_gbp"]["net"] == 40
+
+
+def test_no_unverified_claim_before_query():
+    client = Mock()
+    bad = model_reply()
+    bad.choices[0].message.content = "净额减少 £40，已退款到账。"
+    client.chat.completions.create.return_value = bad
+    for question in ("比较2011年两期", "比较2011年11月和12月的销售额"):
+        answer, result, _ = run_agent(client, Mock(), question, Mock())
+        assert result is None and "£" not in answer and "到账" not in answer
+        assert "£" not in propose_comparison(client, question)[2]
+
+
+def test_truncated_completion_is_reported_even_after_successful_sql(db):
+    from evaluate_reconciliation_model import PERIODS, evaluate_case
+
+    client = Mock()
+    truncated = model_reply()
+    truncated.choices[0].finish_reason = "length"
+    truncated.choices[0].message.content = "净销售额增加 £40.00，成交额增加 £50.00，取消交易使净额减少 £10.00。其中"
+    client.chat.completions.create.side_effect = [model_reply(**PERIOD_ARGS), truncated]
+    expected = {"net": 40, "gross": 50, "cancellation_impact": -10}
+    report = evaluate_case(client, db, ("cut", "比较2011年两期", PERIODS, expected, None))
+    assert report["status"] == "failed" and report["tool_ok"] and report["answer_ok"]
+    assert not report["generation_complete"] and report["finish_reasons"][-1] == "length"
+    assert "其中" not in report["answer"]
+
+
+def test_truncated_arguments_never_query():
+    client, confirm = Mock(), Mock()
+    truncated = model_reply(**PERIOD_ARGS)
+    truncated.choices[0].finish_reason = "length"
+    client.chat.completions.create.return_value = truncated
+    answer, result, _ = run_agent(client, Mock(), "比较2011年两期", confirm)
+    assert result is None and "不完整" in answer
+    confirm.assert_not_called()
+    with pytest.raises(ValueError, match="不完整"):
+        propose_comparison(client, "比较2011年两期")
+
+
+def test_verified_summary_handles_reverse_zero_and_details():
+    from evaluate_reconciliation import REVERSE, ZERO
+    from evaluate_reconciliation_model import reply_matches_amounts
+    from reconciliation_agent import verified_summary
+
+    for amounts in (REVERSE, ZERO):
+        answer = verified_summary({"change_gbp": amounts}, ["AMAZONFEE"])
+        assert reply_matches_amounts(answer, amounts)
+        assert "AMAZONFEE" in answer
+
+
+def test_empty_period_cannot_be_described_as_zero_sales(db):
+    client = Mock()
+    args = {**PERIOD_ARGS, "first_start": "2011-11-03", "first_end": "2011-11-03"}
+    client.chat.completions.create.side_effect = [model_reply(**args), model_reply()]
+    answer, result, details = run_agent(client, db, "比较2011年两期", lambda _: True)
+    assert result is None and not details and "无法比较" in answer

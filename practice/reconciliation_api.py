@@ -21,18 +21,17 @@ class ComparisonRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app):
-    # Load the workbook once per server process. The async routes use this
-    # read-only connection on its owning thread.
-    with open_transactions() as db:
-        app.state.transactions = db
-        yield
+    # 首次建库可能超过客户端的请求超时，在服务就绪前完成。
+    with open_transactions():
+        pass
+    yield
 
 
 app = FastAPI(title="RetailLens 本地对账接口", lifespan=lifespan)
 
 
 @app.post("/reconciliation")
-async def reconcile(request: ComparisonRequest):
+def reconcile(request: ComparisonRequest):
     """Compare two inclusive date ranges and optionally return local detail."""
     try:
         periods, code = parse_comparison(json.dumps(request.model_dump()))
@@ -40,8 +39,10 @@ async def reconcile(request: ComparisonRequest):
         raise HTTPException(status_code=422, detail=str(error)) from error
 
     try:
-        result, details = compare_sales(app.state.transactions, periods, code)
-    except (sqlite3.Error, ValueError) as error:
+        # 每次请求在同一工作线程内检查版本、打开和关闭只读连接。
+        with open_transactions() as db:
+            result, details = compare_sales(db, periods, code)
+    except (OSError, sqlite3.Error, ValueError) as error:
         raise HTTPException(status_code=500, detail="对账查询未完成或金额校验失败。") from error
 
     if code:
