@@ -108,15 +108,11 @@ WEB_PROMPT = (
 )
 
 
-def verified_code_windows(question, code):
-    """Independently read two explicit first-N-day windows with one detail code."""
+def explicit_windows(question):
+    """Read first-N-day dates independently of the optional detail request."""
     text = re.sub(r"\s+", "", question)
-    if (not code or text.count("年") != 1 or text.count("月") != 2
-            or text.count("明细") != 1 or text.count("编码") != 1
-            or re.search(r"不|别|无需|无须|排除|忽略|基期|基准|为准|对比期|改为|而非|除外|不要", text)):
-        return None
-    token = re.escape(code)
-    if not re.search(rf"编码{token}(?:的)?明细|明细(?:另)?(?:查|看|追查)(?:商品)?编码{token}(?=$|[，,。；;？?！!])", text):
+    if (text.count("年") != 1 or text.count("月") != 2
+            or re.search(r"基期|基准|为准|对比期|改为|而非", text)):
         return None
     match = re.search(
         r"(?<!\d)(\d{4})年(1[0-2]|0?[1-9])月前(\d{1,2}|[一二两三四五六七八九十])天"
@@ -136,13 +132,37 @@ def verified_code_windows(question, code):
         return None
 
 
+def detail_request(question):
+    """Return None for unrecognized wording, '' for an explicit opt-out."""
+    text = re.sub(r"\s+", "", question)
+    if text.count("明细") != 1:
+        return None
+    match = re.search(
+        r"(?:编码|编号|SKU)([A-Za-z0-9_.-]+)(?:的)?明细"
+        r"|明细(?:另)?(?:查|看|追查)(?:商品)?(?:编码|编号|SKU)([A-Za-z0-9_.-]+)(?=$|[，,。；;？?！!])",
+        text, re.I)
+    if not match:
+        return None
+    if re.search(r"(?:不用|不需要|无需|无须|别|不要)(?:另)?(?:查|看|追查)?(?:商品)?$", text[:match.start()]):
+        return ""
+    return match[1] or match[2]
+
+
+def verified_code_windows(question, code):
+    # Automatic reversal requires a positive, unambiguous detail request.
+    if (not code or detail_request(question) != code or question.count("编码") != 1
+            or re.search(r"不|别|无需|无须|排除|忽略|除外", question)):
+        return None
+    return explicit_windows(question)
+
+
 def direction_conflict(question, periods):
     # Check only unambiguous month comparisons. Never silently swap periods.
     text = re.sub(r"\s+", "", question)
     if re.search(r"基准|基期|为准", text) or text.count("月") != 2:
         return False
     month = r"(?<!\d)(1[0-2]|0?[1-9])月"
-    match = re.search(month + r"(?:前[一二三四五六七八九十\d]+天|上旬|下旬)?(?:比|相比于|相对)(?:\d{4}年)?" + month, text)
+    match = re.search(month + r"(?:前[一二两三四五六七八九十\d]+天|上旬|下旬)?(?:比|相比于|相对)(?:\d{4}年)?" + month, text)
     if not match:
         return False
     target, base = map(int, match.groups())
@@ -159,7 +179,9 @@ REGION = (
     r"墨西哥|阿根廷|泰国|马来西亚|印度尼西亚|越南|土耳其|UnitedKingdom|UK|France|Germany|NewZealand)"
 )
 REGION_FILTER = re.compile(
-    rf"(?<!不)(?<!不是)(?<!并非)(?<!仅)(?:只|仅|仅仅)(?:算|看|统计|汇总|计算|包括|保留|限于?)?(?:来自)?{REGION}"
+    rf"(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?<!仅)(?:只|仅|仅仅)(?:算|看|统计|汇总|计算|考虑|包括|保留|限于?)?(?:来自)?{REGION}"
+    rf"|(?<!不)(?<!别)(?<!不要)(?<!不是)按{REGION}(?:的)?(?:订单|交易|数据|市场|销售额)"
+    rf"|(?:^|[，,。；;？?]){REGION}市场"
     rf"|(?:范围限定为|范围限于|筛选出?){REGION}"
     rf"|(?<!不)(?<!别)(?<!不要)(?:排除|去掉|剔除|不含|不包括|除去)(?:来自)?{REGION}"
     rf"|(?:^|[，,。；;]|(?<!不)(?<!别)(?<!不要)(?:把|将)){REGION}(?:的)?(?:订单|交易|销售额|数据)?(?:排除|剔除|去掉)",
@@ -178,11 +200,24 @@ def web_clarification(question):
     compact = re.sub(r"\s+", "", question)
     if REGION_FILTER.search(compact):
         return scope_prompt("地区")
-    if re.search(r"(?:^|[，,。；;？?])\s*(?:请)?(?:只|仅)(?:统计|汇总|计算|算)\s*(?:商品编码|商品编号|编码|SKU)\s*[A-Za-z0-9_-]+\s*(?:的)?(?:销售|净额|成交|总额|金额)",
-                 question, re.I):
+    if re.search(r"(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?:只|仅)(?:看|考虑|统计|汇总|计算|算)"
+                 r"(?:商品编码|商品编号|编码|SKU)[A-Za-z0-9_.-]+(?:的)?(?:净?销售|净额|成交|总额|金额)",
+                 compact, re.I):
         return scope_prompt("商品筛选")
     if UNSET_DATE.search(compact):
         return scope_prompt("日期")
+    return None
+
+
+def proposal_warning(question, periods, code):
+    explicit = explicit_windows(question)
+    if direction_conflict(question, periods):
+        return "提取的月份与比较方向不一致。请分别写明基期和对比期的起止日期。"
+    if explicit and periods != explicit:
+        return "模型日期与原句不符，请核对两期的起止日期。"
+    requested = detail_request(question)
+    if requested is not None and requested != (code or ""):
+        return "模型返回的明细编码与原句不符，请核对商品编码和明细要求。"
     return None
 
 
@@ -212,12 +247,11 @@ def propose_comparison(client, question):
     if periods[0] == periods[1]:
         return None, None, "提取到的两个期间完全相同。请核对基期和对比期的起止日期。"
     explicit = verified_code_windows(question, code)
-    if explicit and periods != explicit:
-        if periods == explicit[::-1]:
-            return explicit, code, "模型把两期顺序填反了。已按原句调整为后者作基期、前者作对比期，请核对日期和明细编码。"
-        return None, None, "模型日期与原句不符，请核对两期的起止日期。"
-    if direction_conflict(question, periods):
-        return None, None, "提取的月份与比较方向不一致。请分别写明基期和对比期的起止日期。"
+    if explicit and periods == explicit[::-1]:
+        return explicit, code, "模型把两期顺序填反了。已按原句调整为后者作基期、前者作对比期，请核对日期和明细编码。"
+    warning = proposal_warning(question, periods, code)
+    if warning:
+        return None, None, warning
     return periods, code, None
 
 
@@ -276,7 +310,7 @@ def verified_summary(result, detail_codes):
 
 
 def run_agent(client, db, question, confirm_periods):
-    clarification = year_clarification(question)
+    clarification = web_clarification(question)
     if clarification:
         return clarification, None, []
     messages = [
@@ -315,6 +349,9 @@ def run_agent(client, db, question, confirm_periods):
                 if call.function.name != "compare_sales":
                     raise ValueError("工具未登记。")
                 periods, code = parse_comparison(call.function.arguments)
+                warning = proposal_warning(question, periods, code)
+                if warning:
+                    return warning, None, []
                 if confirmed_periods is None:
                     if not confirm_periods(periods):
                         return "已取消查询，请重新输入正确的日期范围。", None, []
@@ -349,6 +386,7 @@ def run_agent(client, db, question, confirm_periods):
 
 def confirm_in_terminal(periods):
     first, second = periods
+    print("范围：全部国家和地区、全部商品。编码仅用于明细。")
     print(f"基期：{first[0]} 至 {first[1]}（含首尾）")
     print(f"对比期：{second[0]} 至 {second[1]}（含首尾）")
     return input("核对日期和比较方向后，输入 y 才执行查询：").strip().lower() == "y"
@@ -358,6 +396,10 @@ def main():
     question = input("请输入两个期间的销售对账问题：").strip()
     if not question:
         raise SystemExit("请先输入问题。")
+    clarification = web_clarification(question)
+    if clarification:
+        print(clarification)
+        return
     key = os.environ.get("DEEPSEEK_API_KEY") or getpass("请输入 DeepSeek API Key：")
     if not key.strip():
         raise SystemExit("缺少 DeepSeek API Key。")

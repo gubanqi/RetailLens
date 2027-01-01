@@ -125,7 +125,7 @@ def render_scope(confirmed):
     st.markdown(
         f"**基期**　{first[0]} 至 {first[1]}（含首尾）  \n"
         f"**对比期**　{second[0]} 至 {second[1]}（含首尾）  \n"
-        "**范围**　原始交易的全部商品编码，金额单位为英镑  \n"
+        "**范围**　全部国家和地区、全部商品。编码仅用于明细，金额单位为英镑  \n"
         "**指标**　成交额、取消金额、净销售额"
     )
     if st.session_state.get("requested_code"):

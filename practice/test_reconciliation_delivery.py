@@ -9,6 +9,7 @@ from evaluate_reconciliation import BASE_ARGS, FORWARD
 from evaluate_reconciliation_model import verify_streamlit_page
 
 
+@pytest.mark.real_data
 def test_streamlit_free_question_with_real_data(monkeypatch):
     client = Mock()
     call = SimpleNamespace(function=SimpleNamespace(
@@ -52,6 +53,7 @@ def test_streamlit_rejects_invalid_model_date(monkeypatch):
     open_db.assert_not_called()
 
 
+@pytest.mark.real_data
 def test_fastapi_with_real_data(monkeypatch):
     from fastapi.testclient import TestClient
     from reconciliation_api import app

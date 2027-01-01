@@ -28,6 +28,7 @@ def test_product_total_not_detail():
     assert agent.propose_comparison(client, "2011年3月和4月各前五天全店对账，只查编码AB-39的明细")[1] == "AB-39"
 
 
+@pytest.mark.real_data
 def test_native_streamlit_roundtrip(monkeypatch):
     from evaluate_reconciliation import BASE_ARGS
     from evaluate_reconciliation_model import verify_streamlit_page
