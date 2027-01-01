@@ -1,5 +1,7 @@
 # RetailLens · 零售销售对账
 
+[![Windows · Python 3.12](https://github.com/gubanqi/RetailLens/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/gubanqi/RetailLens/actions/workflows/tests.yml) · [测试说明](TESTING.md) · [24 道模拟题逐题结果](docs/evaluation.md) · 8 个正常提案放行，16 个异常拦截
+
 2011 年 12 月前八天比 11 月同期多卖了多少？输入两个期间，核对基期和对比期后，系统用 SQLite 计算净额变化。可以继续查看商品与国家贡献、异常发票和 Excel 原始行。示例和固定参数接口均可离线使用。
 
 **[▶ 观看 42 秒演示](https://raw.githubusercontent.com/gubanqi/RetailLens/main/docs/demo.mp4)** · 1080p · 中文字幕 · 无声 · [MP4 文件](docs/demo.mp4)
@@ -30,6 +32,8 @@ py -3.12 -m venv .venv
 净销售额等于成交额减取消金额。取消单不能证明退款到账。商品和国家分别解释同一差额，不能相加。异常标记仅供复核。
 
 ## 从问题到交易行
+
+![用户核对模型提案后执行固定 SQL，再由净额差异回查原始交易](docs/architecture.svg)
 
 1. [日期和方向检查](practice/reconciliation_agent.py)识别缺失条件。自由提问会向 DeepSeek 发送问题、提示词和工具定义，可能计费。请使用页面密码框，不要输入真实客户资料。
 2. [网页](practice/retail_reconciliation_preview.py)展示待确认的日期。能独立核对日期和编码且仅方向颠倒时，页面会提示调整。限定国家或商品的汇总不受支持，仍需人工确认。
