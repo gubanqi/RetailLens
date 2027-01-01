@@ -134,18 +134,19 @@ def explicit_windows(question):
 
 def detail_request(question):
     """Return None for unrecognized wording, '' for an explicit opt-out."""
-    text = re.sub(r"\s+", "", question)
+    text = re.sub(r"交易流水|流水记录|交易明细", "明细", re.sub(r"\s+", "", question))
     if text.count("明细") != 1:
         return None
     match = re.search(
         r"(?:编码|编号|SKU)([A-Za-z0-9_.-]+)(?:的)?明细"
-        r"|明细(?:另)?(?:查|看|追查)(?:商品)?(?:编码|编号|SKU)([A-Za-z0-9_.-]+)(?=$|[，,。；;？?！!])",
+        r"|明细(?:另)?(?:查|看|追查)(?:商品)?(?:编码|编号|SKU)([A-Za-z0-9_.-]+)(?=$|[，,。；;？?！!])"
+        r"|(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_.-]*)(?:的)?明细",
         text, re.I)
     if not match:
         return None
     if re.search(r"(?:不用|不需要|无需|无须|别|不要)(?:另)?(?:查|看|追查)?(?:商品)?$", text[:match.start()]):
         return ""
-    return match[1] or match[2]
+    return match[1] or match[2] or match[3]
 
 
 def verified_code_windows(question, code):
@@ -156,16 +157,51 @@ def verified_code_windows(question, code):
     return explicit_windows(question)
 
 
+MONTH = r"(?<!\d)(1[0-2]|0?[1-9])月"
+SPAN = r"(\d{1,2})[日号]?(?:至|到|[-–])(\d{1,2})[日号]"
+FIRST_DAYS = r"(?:前|开头|头|最初)([一二两三四五六七八九十]|\d{1,2})天"
+
+
+def stated_period_error(question, periods):
+    """Check explicit roles and boundaries independently, without inferring a swap."""
+    text = re.sub(r"\s+", "", question)
+    months = [int(period[0][5:7]) for period in periods]
+    if months[0] == months[1] or len(set(re.findall(r"\d{4}年", text))) > 1:
+        return None
+    difference = re.search(MONTH + r"减(?:去)?" + MONTH, text)
+    if difference and months != [int(difference[2]), int(difference[1])]:
+        return "比较方向不一致，请核对减数和被减数。"
+    for match in re.finditer(MONTH + rf"(?:{SPAN}|{FIRST_DAYS})?", text):
+        month, start, end, count = match.groups()
+        month = int(month)
+        suffix = text[match.end():]
+        prefix = text[:match.start()]
+        for index, role in enumerate((r"基期|基准", "对比期")):
+            if (re.match(rf"(?:作为|作|做|是|为)(?:{role})", suffix)
+                    or re.search(rf"(?:{role})(?:是|选|为|从|选用)?(?:\d{{4}}年)?$", prefix)):
+                if months[index] != month:
+                    return "比较方向不一致，请核对明确指定的基期和对比期。"
+        if count:
+            start = 1
+            end = int(count) if count.isdigit() else "零一二三四五六七八九十".index(count.replace("两", "二"))
+        if start is None or month not in months:
+            continue
+        period = periods[months.index(month)]
+        if int(period[1][5:7]) == month and (int(period[0][-2:]), int(period[1][-2:])) != (int(start), int(end)):
+            return "模型日期与原句不符，请核对两期的起止日期。"
+    return None
+
+
 def direction_conflict(question, periods):
     # Check only unambiguous month comparisons. Never silently swap periods.
     text = re.sub(r"\s+", "", question)
     if re.search(r"基准|基期|为准", text) or text.count("月") != 2:
         return False
     month = r"(?<!\d)(1[0-2]|0?[1-9])月"
-    match = re.search(month + r"(?:前[一二两三四五六七八九十\d]+天|上旬|下旬)?(?:比|相比于|相对)(?:\d{4}年)?" + month, text)
+    match = re.search(month + rf"(?:{FIRST_DAYS}|{SPAN}|上旬|下旬)?(?:比|相比于?|相对|较)(?:\d{{4}}年)?" + month, text)
     if not match:
         return False
-    target, base = map(int, match.groups())
+    target, base = int(match[1]), int(match.groups()[-1])
     return target != base and any(
         date.fromisoformat(day).month != expected
         for period, expected in zip(periods, (base, target)) for day in period
@@ -179,7 +215,9 @@ REGION = (
     r"墨西哥|阿根廷|泰国|马来西亚|印度尼西亚|越南|土耳其|UnitedKingdom|UK|France|Germany|NewZealand)"
 )
 REGION_FILTER = re.compile(
-    rf"(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?<!仅)(?:只|仅|仅仅)(?:算|看|统计|汇总|计算|考虑|包括|保留|限于?)?(?:来自)?{REGION}"
+    rf"(?<!不)(?<!不要)(?<!别)(?<!不是)(?:只要|单算|仅限|限定|过滤掉|去除)(?:来自)?{REGION}"
+    rf"|{REGION}(?:境内|境外|以外|之外)"
+    rf"|(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?<!仅)(?:只|仅|仅仅)(?:算|看|统计|汇总|计算|考虑|包括|保留|限于?)?(?:来自)?{REGION}"
     rf"|(?<!不)(?<!别)(?<!不要)(?<!不是)按{REGION}(?:的)?(?:订单|交易|数据|市场|销售额)"
     rf"|(?:^|[，,。；;？?]){REGION}市场"
     rf"|(?:范围限定为|范围限于|筛选出?){REGION}"
@@ -188,7 +226,9 @@ REGION_FILTER = re.compile(
     re.I,
 )
 UNSET_DATE = re.compile(
-    r"(?:基期|对比期|起点|终点|开始日|结束日|哪几天|起止日期|日期|时间段|哪天开始和结束)"
+    r"(?:日期|截止日|哪几天|哪天结束|结束日).{0,10}(?:再定|再想|还没想好|再决定)"
+    r"|(?:随便|任意)挑几天"
+    r"|(?:基期|对比期|起点|终点|开始日|结束日|哪几天|起止日期|日期|时间段|哪天开始和结束)"
     r"(?:都|还|尚|暂时|暂|具体|仍)*(?:没(?:有)?(?:选|定|确定)|未(?:选|定|确定)|待定|稍后补)"
 )
 
@@ -200,7 +240,10 @@ def web_clarification(question):
     compact = re.sub(r"\s+", "", question)
     if REGION_FILTER.search(compact):
         return scope_prompt("地区")
-    if re.search(r"(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?:只|仅)(?:看|考虑|统计|汇总|计算|算)"
+    if re.search(r"(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?:只要|仅限|限定|限|过滤掉|排除|去除|去掉)"
+                 r"(?:(?:商品)?(?:编码|编号)|SKU)(?:为)?[A-Za-z0-9_.-]+(?![A-Za-z0-9_.-]|的?(?:明细|流水))"
+                 r"|(?<!不)(?<!不要)(?<!不是)只要[A-Za-z0-9_.-]+(?:这一项|这款|这个商品)"
+                 r"|(?<!不)(?<!不要)(?<!别)(?<!不是)(?<!并非)(?:只|仅)(?:看|考虑|统计|汇总|计算|算)"
                  r"(?:商品编码|商品编号|编码|SKU)[A-Za-z0-9_.-]+(?:的)?(?:净?销售|净额|成交|总额|金额)",
                  compact, re.I):
         return scope_prompt("商品筛选")
@@ -215,6 +258,9 @@ def proposal_warning(question, periods, code):
         return "提取的月份与比较方向不一致。请分别写明基期和对比期的起止日期。"
     if explicit and periods != explicit:
         return "模型日期与原句不符，请核对两期的起止日期。"
+    warning = stated_period_error(question, periods)
+    if warning:
+        return warning
     requested = detail_request(question)
     if requested is not None and requested != (code or ""):
         return "模型返回的明细编码与原句不符，请核对商品编码和明细要求。"
